@@ -1,3 +1,5 @@
+A helper for the [RPAN Chat Archive tool by Leslie E. Krause](https://github.com/sorcerykid/rpan_chat_archive) | [[further context]](https://www.reddit.com/r/pan/comments/z1540m/a_much_improved_rpan_chat_archival_tool_for/)
+
 Step 3 of chat_archive_wizard.html sends you to a Reddit search results page & asks you to download each result & rename the download. There were 250 in my case, so nah, I'm automating that 😎
 
 Started out using [microx](https://github.com/uogbuji/amara3-xml)'s find feature to get target XPaths. Knowing one of the posts is to be named `xtd9a1` I did:
@@ -52,5 +54,9 @@ https://old.reddit.com/r/RedditSets/wnvqj3?sort=old&limit=500|wnvqj3.html
 Now we can generate the curl commands we need:
 
 ```
-microx --html --expr="html/body/center/table/tbody/tr/td/form/div/div/table/tbody/tr[td/nobr]" --foreach="concat(td[2]/a/@href, '|', td[3]/nobr/code)" Wizard-output.html | python -c "import sys; [ print(f'curl -O {l.split(\"|\")[1].strip()} \"{l.split(\"|\")[0]}\"') for l in sys.stdin.readlines() ]"
+microx --html --expr="html/body/center/table/tbody/tr/td/form/div/div/table/tbody/tr[td/nobr]" --foreach="concat(td[2]/a/@href, '|', td[3]/nobr/code)" Wizard-output.html | python -c "import sys; [ print(f'curl -o {l.split(\"|\")[1].strip()} \"{l.split(\"|\")[0]}\"') for l in sys.stdin.readlines() ]" > rpan_wiz_download.sh
 ```
+
+And then to do the downloads (from the `temp` directory set up [per the instructions](https://www.reddit.com/r/pan/comments/z1540m/a_much_improved_rpan_chat_archival_tool_for/)):
+
+`rpan_wiz_download.sh`
