@@ -51,12 +51,13 @@ https://old.reddit.com/r/RedditSets/wtpv6x?sort=old&limit=500|wtpv6x.html
 https://old.reddit.com/r/RedditSets/wnvqj3?sort=old&limit=500|wnvqj3.html
 ```
 
-Now we can generate the curl commands we need:
+Now we can generate the curl commands we need (with a sleep command in between, to not look like a bad bot). Make sure you change `CodeGriot` to your own Reddit user name.
 
 ```
-microx --html --expr="html/body/center/table/tbody/tr/td/form/div/div/table/tbody/tr[td/nobr]" --foreach="concat(td[2]/a/@href, '|', td[3]/nobr/code)" Wizard-output.html | python -c "import sys; [ print(f'curl -o {l.split(\"|\")[1].strip()} \"{l.split(\"|\")[0]}\"\nsleep 10') for l in sys.stdin.readlines() ]" > rpan_wiz_download.sh
+REDDIT_USERNAME=CodeGriot
+microx --html --expr="html/body/center/table/tbody/tr/td/form/div/div/table/tbody/tr[td/nobr]" --foreach="concat(td[2]/a/@href, '|', td[3]/nobr/code)" Wizard-output.html | python -c "import sys; [ print(f'curl -L -A \"linux.org:rpan-comments:v0.1 (by u/$REDDIT_USERNAME)\" -o {l.split(\"|\")[1].strip()} \"{l.split(\"|\")[0]}\"\nsleep 10') for l in sys.stdin.readlines() ]" > rpan_wiz_download.sh
 ```
 
-And then to do the downloads (from the `temp` directory set up [per the instructions](https://www.reddit.com/r/pan/comments/z1540m/a_much_improved_rpan_chat_archival_tool_for/)):
+Then to do the downloads (from the `temp` directory set up [per the instructions](https://www.reddit.com/r/pan/comments/z1540m/a_much_improved_rpan_chat_archival_tool_for/)):
 
 `rpan_wiz_download.sh`
